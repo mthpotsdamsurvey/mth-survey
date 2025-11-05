@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTH Potsdam - Research Survey | Forschungsumfrage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* MTH Brand Colors */
+            --mth-green: #9DC20A;
+            --mth-dark: #2D3047;
+            --mth-orange: #E8743B;
+            --mth-teal: #19A979;
+            --mth-purple: #945DB7;
+            --mth-pink: #C85A80;
+            --mth-gray: #F5F5F5;
+            --mth-text: #333333;
+            --white: #FFFFFF;
+            
+            /* Gradients from MTH website */
+            --gradient-green: linear-gradient(135deg, #9DC20A 0%, #7FA608 100%);
+            --gradient-orange: linear-gradient(135deg, #E8743B 0%, #D4582C 100%);
+            --gradient-purple: linear-gradient(135deg, #945DB7 0%, #7A4C96 100%);
+            --gradient-teal: linear-gradient(135deg, #19A979 0%, #138660 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--mth-text);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+            min-height: 100vh;
+        }
+
+        /* Language Selection Screen */
+        .language-selection {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(157, 194, 10, 0.1) 0%, rgba(45, 48, 71, 0.05) 100%);
+        }
+
+        .language-selection.hidden {
+            display: none;
+        }
+
+        .language-card {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 40px rgba(45, 48, 71, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .mth-logo {
+            width: 200px;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+        }
+
+        .mth-logo-text {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--mth-green);
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .mth-logo-subtext {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--mth-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .language-title {
+            font-size: 24px;
+            color: var(--mth-dark);
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        .language-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .lang-btn {
+            flex: 1;
+            max-width: 200px;
+            padding: 18px 30px;
+            border: 2px solid var(--mth-green);
+            background: white;
+            color: var(--mth-dark);
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn:hover {
+            background: var(--mth-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(157, 194, 10, 0.3);
+        }
+
+        .lang-flag {
+            font-size: 32px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(45, 48, 71, 0.1);
+            overflow: hidden;
+            display: none;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        /* Header with MTH Branding */
+        .header {
+            background: white;
+            padding: 30px 40px;
+            border-bottom: 3px solid var(--mth-green);
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .website-link {
+            background: var(--mth-green);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .website-link:hover {
+            background: var(--mth-dark);
+            transform: translateY(-2px);
+        }
+
+        .survey-title {
+            font-size: 28px;
+            color: var(--mth-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .survey-subtitle {
+            font-size: 16px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .persona-indicator {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .persona-early_startup {
+            background: var(--gradient-orange);
+        }
+
+        .persona-growth_startup {
+            background: var(--gradient-purple);
+        }
+
+        .persona-investor {
+            background: var(--gradient-teal);
+        }
+
+        .persona-student {
+            background: var(--gradient-green);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            padding: 0 40px 20px;
+            background: white;
+        }
+
+        .progress-bar {
+            background: #E8E8E8;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--mth-green);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Authentication Screen */
+        .auth-screen {
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(157, 194, 10, 0.05) 0%, rgba(45, 48, 71, 0.02) 100%);
+        }
+
+        .auth-title {
+            font-size: 24px;
+            color: var(--mth-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .auth-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .code-input-wrapper {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .code-label {
+            display: block;
+            text-align: left;
+            margin-bottom: 10px;
+            color: var(--mth-dark);
+            font-weight: 500;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: var(--mth-green);
+            box-shadow: 0 0 0 3px rgba(157, 194, 10, 0.1);
+        }
+
+        .code-input.error {
+            border-color: #E74C3C;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .error-message {
+            color: #E74C3C;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn-verify {
+            margin-top: 30px;
+            background: var(--gradient-green);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-verify:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(157, 194, 10, 0.3);
+        }
+
+        /* Survey Content */
+        .survey-form {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--mth-green);
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--mth-dark);
+            font-weight: 600;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 30px;
+            background: #FAFAFA;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #EEEEEE;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--mth-dark);
+            font-size: 15px;
+        }
+
+        .required {
+            color: var(--mth-orange);
+        }
+
+        .form-hint {
+            font-size: 13px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--mth-green);
+            box-shadow: 0 0 0 3px rgba(157, 194, 10, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.5;
+        }
+
+        /* Radio and Checkbox Groups */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-item:hover {
+            border-color: var(--mth-green);
+            background: rgba(157, 194, 10, 0.05);
+        }
+
+        .option-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: var(--mth-green);
+            cursor: pointer;
+        }
+
+        .option-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 15px;
+        }
+
+        /* Likert Scale */
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .likert-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .likert-option input {
+            display: none;
+        }
+
+        .likert-option label {
+            display: block;
+            padding: 12px 8px;
+            background: #F5F5F5;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .likert-option:hover label {
+            background: rgba(157, 194, 10, 0.1);
+            border-color: var(--mth-green);
+        }
+
+        .likert-option input:checked + label {
+            background: var(--mth-green);
+            color: white;
+            border-color: var(--mth-green);
+        }
+
+        /* Voice Recorder */
+        .voice-recorder {
+            background: linear-gradient(135deg, rgba(157, 194, 10, 0.05) 0%, rgba(45, 48, 71, 0.02) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid rgba(157, 194, 10, 0.2);
+        }
+
+        .recorder-title {
+            font-size: 14px;
+            color: var(--mth-dark);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .recording-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-record {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-record.start {
+            background: var(--mth-green);
+            color: white;
+        }
+
+        .btn-record.stop {
+            background: var(--mth-orange);
+            color: white;
+        }
+
+        .btn-record:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .recording-status {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+
+        .recording-status.active {
+            color: var(--mth-orange);
+            font-weight: 600;
+        }
+
+        .audio-preview {
+            margin-top: 15px;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 30px 40px;
+            background: #FAFAFA;
+            border-top: 1px solid #E0E0E0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 120px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--mth-dark);
+            border: 2px solid #E0E0E0;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--mth-green);
+            color: var(--mth-green);
+        }
+
+        .btn-primary {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(157, 194, 10, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Success Screen */
+        .success-screen {
+            padding: 80px 40px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-screen.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: var(--gradient-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 28px;
+            color: var(--mth-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .success-message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .survey-title {
+                font-size: 24px;
+            }
+            
+            .likert-scale {
+                flex-direction: column;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .language-buttons {
+                flex-direction: column;
+            }
+            
+            .lang-btn {
+                max-width: 100%;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navigation,
+            .website-link,
+            .voice-recorder {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selection -->
+    <div class="language-selection" id="languageSelection">
+        <div class="language-card">
+            <div class="mth-logo">
+                <span class="mth-logo-text">mth</span>
+                <span class="mth-logo-subtext">MEDIATECH HUB<br>POTSDAM</span>
+            </div>
+            <h2 class="language-title">
+                Please select your language<br>
+                Bitte wählen Sie Ihre Sprache
+            </h2>
+            <div class="language-buttons">
+                <button class="lang-btn" onclick="selectLanguage('en')">
+                    <span class="lang-flag">🇬🇧</span>
+                    <span>English</span>
+                </button>
+                <button class="lang-btn" onclick="selectLanguage('de')">
+                    <span class="lang-flag">🇩🇪</span>
+                    <span>Deutsch</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Survey Container -->
+    <div class="container" id="mainContainer">
+        <!-- Survey Header -->
+        <div class="header">
+            <div class="header-top">
+                <div class="header-logo">
+                    <span class="mth-logo-text" style="font-size: 32px;">mth</span>
+                    <span class="mth-logo-subtext" style="font-size: 12px;">MEDIATECH HUB<br>POTSDAM</span>
+                </div>
+                <a href="https://www.mth-potsdam.de" target="_blank" class="website-link">
+                    <span data-en="Visit Website" data-de="Website besuchen">Visit Website</span>
+                    <span>↗</span>
+                </a>
+            </div>
+            <h1 class="survey-title" data-en="Innovation & Growth Survey" data-de="Innovations- & Wachstumsumfrage">Innovation & Growth Survey</h1>
+            <p class="survey-subtitle" data-en="Your insights shape the future of MTH Potsdam" data-de="Ihre Erkenntnisse gestalten die Zukunft des MTH Potsdam">Your insights shape the future of MTH Potsdam</p>
+            <span class="persona-indicator" id="personaIndicator" style="display: none;"></span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span data-en="Step" data-de="Schritt">Step</span>
+                <span id="currentStep">1</span> / <span id="totalSteps">1</span>
+            </div>
+        </div>
+
+        <!-- Authentication Screen -->
+        <div class="auth-screen" id="authScreen">
+            <h2 class="auth-title" data-en="Access Your Survey" data-de="Zugang zur Umfrage">Access Your Survey</h2>
+            <p class="auth-subtitle" data-en="Please enter your unique access code" data-de="Bitte geben Sie Ihren eindeutigen Zugangscode ein">Please enter your unique access code</p>
+            
+            <div class="code-input-wrapper">
+                <label class="code-label" data-en="Access Code:" data-de="Zugangscode:">Access Code:</label>
+                <input type="text" 
+                       id="accessCode" 
+                       class="code-input" 
+                       placeholder="XXXX-XXXX"
+                       maxlength="9"
+                       autocomplete="off">
+                <div class="error-message" id="errorMsg" 
+                     data-en="Invalid code. Please check and try again." 
+                     data-de="Ungültiger Code. Bitte überprüfen und erneut versuchen.">
+                    Invalid code. Please check and try again.
+                </div>
+                <button class="btn-verify" onclick="verifyCode()">
+                    <span data-en="Start Survey" data-de="Umfrage starten">Start Survey</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Survey Form -->
+        <div class="survey-form" id="surveyForm" style="display: none;">
+            <form id="questionnaireForm">
+                <!-- Dynamic content will be loaded here -->
+            </form>
+        </div>
+
+        <!-- Navigation (will be added dynamically) -->
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title" data-en="Thank You!" data-de="Vielen Dank!">Thank You!</h2>
+            <p class="success-message" 
+               data-en="Your responses have been successfully submitted. Your insights are invaluable in shaping the future of Media Tech Hub Potsdam."
+               data-de="Ihre Antworten wurden erfolgreich übermittelt. Ihre Erkenntnisse sind von unschätzbarem Wert für die Gestaltung der Zukunft des Media Tech Hub Potsdam.">
+                Your responses have been successfully submitted. Your insights are invaluable in shaping the future of Media Tech Hub Potsdam.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentLanguage = 'en';
+        let currentUser = null;
+        let currentSection = 1;
+        let totalSections = 1;
+        let translations = {};
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let audioBlobs = {};
+
+        // Access codes with persona mapping
+        const accessCodes = {
+            'ES01-2024': { persona: 'early_startup', name: { en: 'Early Stage Startup', de: 'Frühphasen-Startup' } },
+            'ES02-2024': { persona: 'early_startup', name: { en: 'Early Stage Startup', de: 'Frühphasen-Startup' } },
+            'ES03-2024': { persona: 'early_startup', name: { en: 'Early Stage Startup', de: 'Frühphasen-Startup' } },
+            'ES04-2024': { persona: 'early_startup', name: { en: 'Early Stage Startup', de: 'Frühphasen-Startup' } },
+            'ES05-2024': { persona: 'early_startup', name: { en: 'Early Stage Startup', de: 'Frühphasen-Startup' } },
+            
+            'GS01-2024': { persona: 'growth_startup', name: { en: 'Growth Stage Startup', de: 'Wachstums-Startup' } },
+            'GS02-2024': { persona: 'growth_startup', name: { en: 'Growth Stage Startup', de: 'Wachstums-Startup' } },
+            'GS03-2024': { persona: 'growth_startup', name: { en: 'Growth Stage Startup', de: 'Wachstums-Startup' } },
+            'GS04-2024': { persona: 'growth_startup', name: { en: 'Growth Stage Startup', de: 'Wachstums-Startup' } },
+            'GS05-2024': { persona: 'growth_startup', name: { en: 'Growth Stage Startup', de: 'Wachstums-Startup' } },
+            
+            'IN01-2024': { persona: 'investor', name: { en: 'Investor', de: 'Investor' } },
+            'IN02-2024': { persona: 'investor', name: { en: 'Investor', de: 'Investor' } },
+            'IN03-2024': { persona: 'investor', name: { en: 'Investor', de: 'Investor' } },
+            'IN04-2024': { persona: 'investor', name: { en: 'Investor', de: 'Investor' } },
+            'IN05-2024': { persona: 'investor', name: { en: 'Investor', de: 'Investor' } },
+            
+            'ST01-2024': { persona: 'student', name: { en: 'Business & Entrepreneurship Student', de: 'Student (Business & Entrepreneurship)' } },
+            'ST02-2024': { persona: 'student', name: { en: 'Business & Entrepreneurship Student', de: 'Student (Business & Entrepreneurship)' } },
+            'ST03-2024': { persona: 'student', name: { en: 'Business & Entrepreneurship Student', de: 'Student (Business & Entrepreneurship)' } },
+            'ST04-2024': { persona: 'student', name: { en: 'Business & Entrepreneurship Student', de: 'Student (Business & Entrepreneurship)' } },
+            'ST05-2024': { persona: 'student', name: { en: 'Business & Entrepreneurship Student', de: 'Student (Business & Entrepreneurship)' } }
+        };
+
+        // Select language
+        function selectLanguage(lang) {
+            currentLanguage = lang;
+            document.documentElement.lang = lang;
+            
+            // Hide language selection, show main container
+            document.getElementById('languageSelection').classList.add('hidden');
+            document.getElementById('mainContainer').classList.add('active');
+            
+            // Update all text elements
+            updateLanguage();
+        }
+
+        // Update language throughout the interface
+        function updateLanguage() {
+            const elements = document.querySelectorAll('[data-en][data-de]');
+            elements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLanguage}`);
+            });
+        }
+
+        // Format access code input
+        document.getElementById('accessCode').addEventListener('input', function(e) {
+            let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (value.length > 4) {
+                value = value.slice(0, 4) + '-' + value.slice(4, 8);
+            }
+            e.target.value = value;
+        });
+
+        // Verify access code
+        function verifyCode() {
+            const code = document.getElementById('accessCode').value.toUpperCase();
+            const errorMsg = document.getElementById('errorMsg');
+            const codeInput = document.getElementById('accessCode');
+            
+            if (accessCodes[code]) {
+                currentUser = {
+                    code: code,
+                    persona: accessCodes[code].persona,
+                    personaName: accessCodes[code].name[currentLanguage],
+                    language: currentLanguage,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Show persona indicator
+                const indicator = document.getElementById('personaIndicator');
+                indicator.textContent = currentUser.personaName;
+                indicator.style.display = 'inline-block';
+                indicator.className = `persona-indicator persona-${currentUser.persona}`;
+                
+                // Hide auth screen, show survey
+                document.getElementById('authScreen').style.display = 'none';
+                document.getElementById('surveyForm').style.display = 'block';
+                document.getElementById('progressContainer').style.display = 'block';
+                
+                // Load persona-specific questions
+                loadSurveyQuestions(currentUser.persona);
+            } else {
+                codeInput.classList.add('error');
+                errorMsg.classList.add('show');
+                setTimeout(() => {
+                    codeInput.classList.remove('error');
+                    errorMsg.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Load survey questions based on persona and language
+        function loadSurveyQuestions(persona) {
+            const form = document.getElementById('questionnaireForm');
+            let surveyHTML = '';
+            
+            // Get questions based on persona
+            switch(persona) {
+                case 'early_startup':
+                    surveyHTML = getEarlyStartupQuestions();
+                    break;
+                case 'growth_startup':
+                    surveyHTML = getGrowthStartupQuestions();
+                    break;
+                case 'investor':
+                    surveyHTML = getInvestorQuestions();
+                    break;
+                case 'student':
+                    surveyHTML = getStudentQuestions();
+                    break;
+            }
+            
+            form.innerHTML = surveyHTML;
+            
+            // Add navigation
+            form.innerHTML += `
+                <div class="navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeSection(-1)">
+                        <span data-en="← Previous" data-de="← Zurück">← Previous</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeSection(1)">
+                        <span data-en="Next →" data-de="Weiter →">Next →</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display:none;">
+                        <span data-en="Submit Survey" data-de="Umfrage absenden">Submit Survey</span>
+                    </button>
+                </div>
+            `;
+            
+            // Count sections and initialize
+            totalSections = document.querySelectorAll('.section').length;
+            document.getElementById('totalSteps').textContent = totalSections;
+            
+            // Show first section
+            showSection(1);
+            updateProgressBar();
+            updateLanguage();
+            
+            // Add form submission handler
+            form.addEventListener('submit', handleSubmit);
+        }
+
+        // Early Stage Startup Questions
+        function getEarlyStartupQuestions() {
+            if (currentLanguage === 'de') {
+                return `
+                    <!-- Section 1: Company Information -->
+                    <div class="section" data-section="1">
+                        <div class="section-header">
+                            <h2 class="section-title">Unternehmensinformationen</h2>
+                            <p class="section-description">Erzählen Sie uns von Ihrem Startup</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Unternehmensname <span class="required">*</span>
+                            </label>
+                            <input type="text" name="company_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Ihre Position <span class="required">*</span>
+                            </label>
+                            <select name="role" required>
+                                <option value="">Bitte wählen</option>
+                                <option value="founder">Gründer/Mitgründer</option>
+                                <option value="ceo">CEO</option>
+                                <option value="cto">CTO</option>
+                                <option value="other">Andere Führungsposition</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Branche <span class="required">*</span>
+                                <span class="form-hint">Mehrfachauswahl möglich</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="checkbox" id="fintech" name="industry" value="fintech">
+                                    <label for="fintech">FinTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="healthtech" name="industry" value="healthtech">
+                                    <label for="healthtech">HealthTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="edtech" name="industry" value="edtech">
+                                    <label for="edtech">EdTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="mediatech" name="industry" value="mediatech">
+                                    <label for="mediatech">MediaTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="greentech" name="industry" value="greentech">
+                                    <label for="greentech">GreenTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="other_industry" name="industry" value="other">
+                                    <label for="other_industry">Andere</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Teamgröße <span class="required">*</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="radio" id="size1" name="team_size" value="1-5" required>
+                                    <label for="size1">1-5 Mitarbeiter</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" id="size2" name="team_size" value="6-10" required>
+                                    <label for="size2">6-10 Mitarbeiter</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" id="size3" name="team_size" value="11-25" required>
+                                    <label for="size3">11-25 Mitarbeiter</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: Pain Points -->
+                    <div class="section" data-section="2">
+                        <div class="section-header">
+                            <h2 class="section-title">Aktuelle Herausforderungen</h2>
+                            <p class="section-description">Was sind Ihre größten Schmerzpunkte?</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Ihre TOP 3 Herausforderungen <span class="required">*</span>
+                                <span class="form-hint">Bitte wählen Sie maximal 3 Optionen</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="checkbox" id="funding" name="challenges" value="funding">
+                                    <label for="funding">Zugang zu Finanzierung</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="talent" name="challenges" value="talent">
+                                    <label for="talent">Qualifizierte Talente finden</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="network" name="challenges" value="network">
+                                    <label for="network">Branchennetzwerk aufbauen</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="space" name="challenges" value="space">
+                                    <label for="space">Bezahlbare Büroflächen</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="mentorship" name="challenges" value="mentorship">
+                                    <label for="mentorship">Zugang zu Mentoring</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="customers" name="challenges" value="customers">
+                                    <label for="customers">Kundenakquise</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="legal" name="challenges" value="legal">
+                                    <label for="legal">Rechtliche/regulatorische Beratung</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Wie dringend benötigen Sie Finanzierung? <span class="required">*</span>
+                            </label>
+                            <div class="likert-scale">
+                                <div class="likert-option">
+                                    <input type="radio" id="fund1" name="funding_urgency" value="1" required>
+                                    <label for="fund1">Nicht dringend</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund2" name="funding_urgency" value="2" required>
+                                    <label for="fund2">Etwas</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund3" name="funding_urgency" value="3" required>
+                                    <label for="fund3">Moderat</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund4" name="funding_urgency" value="4" required>
+                                    <label for="fund4">Dringend</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund5" name="funding_urgency" value="5" required>
+                                    <label for="fund5">Kritisch</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Beschreiben Sie Ihren größten Schmerzpunkt im Detail:
+                            </label>
+                            <textarea name="pain_point_detail" rows="4" placeholder="Bitte seien Sie so spezifisch wie möglich..."></textarea>
+                            <div class="voice-recorder">
+                                <p class="recorder-title">Oder nehmen Sie Ihre Antwort auf:</p>
+                                <div class="recording-controls">
+                                    <button type="button" class="btn-record start" onclick="startRecording('pain_point')">
+                                        🎤 Aufnahme starten
+                                    </button>
+                                    <button type="button" class="btn-record stop" onclick="stopRecording('pain_point')" style="display:none;">
+                                        ⏹ Aufnahme stoppen
+                                    </button>
+                                </div>
+                                <div class="recording-status" id="status-pain_point"></div>
+                                <audio class="audio-preview" id="preview-pain_point" controls style="display:none;"></audio>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3: MTH Services -->
+                    <div class="section" data-section="3">
+                        <div class="section-header">
+                            <h2 class="section-title">MTH Unterstützung</h2>
+                            <p class="section-description">Wie kann der Media Tech Hub Ihnen helfen?</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Welche MTH-Services wären für Sie am wertvollsten? <span class="required">*</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="checkbox" id="incubator" name="mth_services" value="incubator">
+                                    <label for="incubator">Inkubator-Programm</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="coworking" name="mth_services" value="coworking">
+                                    <label for="coworking">Co-Working Space</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="events" name="mth_services" value="events">
+                                    <label for="events">Networking-Events</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="investor_connect" name="mth_services" value="investor_connect">
+                                    <label for="investor_connect">Investoren-Verbindungen</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="workshops" name="mth_services" value="workshops">
+                                    <label for="workshops">Skills-Workshops</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="tech_resources" name="mth_services" value="tech_resources">
+                                    <label for="tech_resources">Technische Ressourcen/Labs</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Wie wahrscheinlich würden Sie MTH anderen Startups empfehlen?
+                            </label>
+                            <div class="likert-scale">
+                                <div class="likert-option">
+                                    <input type="radio" id="rec1" name="recommendation" value="1">
+                                    <label for="rec1">Sehr unwahrscheinlich</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec2" name="recommendation" value="2">
+                                    <label for="rec2">Unwahrscheinlich</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec3" name="recommendation" value="3">
+                                    <label for="rec3">Neutral</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec4" name="recommendation" value="4">
+                                    <label for="rec4">Wahrscheinlich</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec5" name="recommendation" value="5">
+                                    <label for="rec5">Sehr wahrscheinlich</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Was würde MTH perfekt für Ihre Bedürfnisse machen?
+                            </label>
+                            <textarea name="improvement_suggestions" rows="4" placeholder="Ihre Vorschläge..."></textarea>
+                            <div class="voice-recorder">
+                                <p class="recorder-title">Oder nehmen Sie Ihre Antwort auf:</p>
+                                <div class="recording-controls">
+                                    <button type="button" class="btn-record start" onclick="startRecording('suggestions')">
+                                        🎤 Aufnahme starten
+                                    </button>
+                                    <button type="button" class="btn-record stop" onclick="stopRecording('suggestions')" style="display:none;">
+                                        ⏹ Aufnahme stoppen
+                                    </button>
+                                </div>
+                                <div class="recording-status" id="status-suggestions"></div>
+                                <audio class="audio-preview" id="preview-suggestions" controls style="display:none;"></audio>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // English version (same structure, English text)
+                return `
+                    <!-- Section 1: Company Information -->
+                    <div class="section" data-section="1">
+                        <div class="section-header">
+                            <h2 class="section-title">Company Information</h2>
+                            <p class="section-description">Tell us about your startup</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Company Name <span class="required">*</span>
+                            </label>
+                            <input type="text" name="company_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Your Role <span class="required">*</span>
+                            </label>
+                            <select name="role" required>
+                                <option value="">Please select</option>
+                                <option value="founder">Founder/Co-Founder</option>
+                                <option value="ceo">CEO</option>
+                                <option value="cto">CTO</option>
+                                <option value="other">Other C-Level</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Industry Sector <span class="required">*</span>
+                                <span class="form-hint">Multiple selection possible</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="checkbox" id="fintech" name="industry" value="fintech">
+                                    <label for="fintech">FinTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="healthtech" name="industry" value="healthtech">
+                                    <label for="healthtech">HealthTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="edtech" name="industry" value="edtech">
+                                    <label for="edtech">EdTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="mediatech" name="industry" value="mediatech">
+                                    <label for="mediatech">MediaTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="greentech" name="industry" value="greentech">
+                                    <label for="greentech">GreenTech</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="other_industry" name="industry" value="other">
+                                    <label for="other_industry">Other</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Team Size <span class="required">*</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="radio" id="size1" name="team_size" value="1-5" required>
+                                    <label for="size1">1-5 employees</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" id="size2" name="team_size" value="6-10" required>
+                                    <label for="size2">6-10 employees</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" id="size3" name="team_size" value="11-25" required>
+                                    <label for="size3">11-25 employees</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: Pain Points -->
+                    <div class="section" data-section="2">
+                        <div class="section-header">
+                            <h2 class="section-title">Current Challenges</h2>
+                            <p class="section-description">What are your biggest pain points?</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Your TOP 3 challenges <span class="required">*</span>
+                                <span class="form-hint">Please select maximum 3 options</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="checkbox" id="funding" name="challenges" value="funding">
+                                    <label for="funding">Access to funding</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="talent" name="challenges" value="talent">
+                                    <label for="talent">Finding qualified talent</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="network" name="challenges" value="network">
+                                    <label for="network">Building industry network</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="space" name="challenges" value="space">
+                                    <label for="space">Affordable office space</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="mentorship" name="challenges" value="mentorship">
+                                    <label for="mentorship">Access to mentorship</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="customers" name="challenges" value="customers">
+                                    <label for="customers">Customer acquisition</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="legal" name="challenges" value="legal">
+                                    <label for="legal">Legal/regulatory guidance</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                How urgent is your need for funding? <span class="required">*</span>
+                            </label>
+                            <div class="likert-scale">
+                                <div class="likert-option">
+                                    <input type="radio" id="fund1" name="funding_urgency" value="1" required>
+                                    <label for="fund1">Not Urgent</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund2" name="funding_urgency" value="2" required>
+                                    <label for="fund2">Somewhat</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund3" name="funding_urgency" value="3" required>
+                                    <label for="fund3">Moderate</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund4" name="funding_urgency" value="4" required>
+                                    <label for="fund4">Urgent</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="fund5" name="funding_urgency" value="5" required>
+                                    <label for="fund5">Critical</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Describe your biggest pain point in detail:
+                            </label>
+                            <textarea name="pain_point_detail" rows="4" placeholder="Please be as specific as possible..."></textarea>
+                            <div class="voice-recorder">
+                                <p class="recorder-title">Or record your answer:</p>
+                                <div class="recording-controls">
+                                    <button type="button" class="btn-record start" onclick="startRecording('pain_point')">
+                                        🎤 Start Recording
+                                    </button>
+                                    <button type="button" class="btn-record stop" onclick="stopRecording('pain_point')" style="display:none;">
+                                        ⏹ Stop Recording
+                                    </button>
+                                </div>
+                                <div class="recording-status" id="status-pain_point"></div>
+                                <audio class="audio-preview" id="preview-pain_point" controls style="display:none;"></audio>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3: MTH Services -->
+                    <div class="section" data-section="3">
+                        <div class="section-header">
+                            <h2 class="section-title">MTH Support</h2>
+                            <p class="section-description">How can Media Tech Hub help you?</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Which MTH services would be most valuable to you? <span class="required">*</span>
+                            </label>
+                            <div class="options-group">
+                                <div class="option-item">
+                                    <input type="checkbox" id="incubator" name="mth_services" value="incubator">
+                                    <label for="incubator">Incubator program</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="coworking" name="mth_services" value="coworking">
+                                    <label for="coworking">Co-working space</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="events" name="mth_services" value="events">
+                                    <label for="events">Networking events</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="investor_connect" name="mth_services" value="investor_connect">
+                                    <label for="investor_connect">Investor connections</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="workshops" name="mth_services" value="workshops">
+                                    <label for="workshops">Skills workshops</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="tech_resources" name="mth_services" value="tech_resources">
+                                    <label for="tech_resources">Technical resources/labs</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                How likely are you to recommend MTH to other startups?
+                            </label>
+                            <div class="likert-scale">
+                                <div class="likert-option">
+                                    <input type="radio" id="rec1" name="recommendation" value="1">
+                                    <label for="rec1">Very Unlikely</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec2" name="recommendation" value="2">
+                                    <label for="rec2">Unlikely</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec3" name="recommendation" value="3">
+                                    <label for="rec3">Neutral</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec4" name="recommendation" value="4">
+                                    <label for="rec4">Likely</label>
+                                </div>
+                                <div class="likert-option">
+                                    <input type="radio" id="rec5" name="recommendation" value="5">
+                                    <label for="rec5">Very Likely</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                What would make MTH perfect for your needs?
+                            </label>
+                            <textarea name="improvement_suggestions" rows="4" placeholder="Your suggestions..."></textarea>
+                            <div class="voice-recorder">
+                                <p class="recorder-title">Or record your answer:</p>
+                                <div class="recording-controls">
+                                    <button type="button" class="btn-record start" onclick="startRecording('suggestions')">
+                                        🎤 Start Recording
+                                    </button>
+                                    <button type="button" class="btn-record stop" onclick="stopRecording('suggestions')" style="display:none;">
+                                        ⏹ Stop Recording
+                                    </button>
+                                </div>
+                                <div class="recording-status" id="status-suggestions"></div>
+                                <audio class="audio-preview" id="preview-suggestions" controls style="display:none;"></audio>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Similar functions for other personas (shortened for brevity)
+        function getGrowthStartupQuestions() {
+            // Return growth startup questions based on currentLanguage
+            return getEarlyStartupQuestions(); // Placeholder - implement full version
+        }
+
+        function getInvestorQuestions() {
+            // Return investor questions based on currentLanguage
+            return getEarlyStartupQuestions(); // Placeholder - implement full version
+        }
+
+        function getStudentQuestions() {
+            // Return student questions based on currentLanguage
+            return getEarlyStartupQuestions(); // Placeholder - implement full version
+        }
+
+        // Navigation functions
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            const targetSection = document.querySelector(`.section[data-section="${section}"]`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            updateButtons();
+        }
+
+        function changeSection(direction) {
+            const newSection = currentSection + direction;
+            
+            if (newSection >= 1 && newSection <= totalSections) {
+                currentSection = newSection;
+                showSection(currentSection);
+                updateProgressBar();
+                document.getElementById('currentStep').textContent = currentSection;
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (prevBtn) prevBtn.style.display = currentSection === 1 ? 'none' : 'block';
+            
+            if (currentSection === totalSections) {
+                if (nextBtn) nextBtn.style.display = 'none';
+                if (submitBtn) submitBtn.style.display = 'block';
+            } else {
+                if (nextBtn) nextBtn.style.display = 'block';
+                if (submitBtn) submitBtn.style.display = 'none';
+            }
+        }
+
+        // Voice Recording
+        async function startRecording(fieldId) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    audioBlobs[fieldId] = audioBlob;
+                    
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    const preview = document.getElementById(`preview-${fieldId}`);
+                    preview.src = audioUrl;
+                    preview.style.display = 'block';
+                };
+                
+                mediaRecorder.start();
+                
+                // Update UI
+                document.querySelector(`[onclick="startRecording('${fieldId}')"]`).style.display = 'none';
+                document.querySelector(`[onclick="stopRecording('${fieldId}')"]`).style.display = 'inline-block';
+                
+                const status = document.getElementById(`status-${fieldId}`);
+                status.textContent = currentLanguage === 'de' ? '🔴 Aufnahme läuft...' : '🔴 Recording...';
+                status.classList.add('active');
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                alert(currentLanguage === 'de' ? 
+                    'Mikrofonzugriff nicht möglich. Bitte überprüfen Sie die Berechtigungen.' : 
+                    'Could not access microphone. Please check permissions.');
+            }
+        }
+
+        function stopRecording(fieldId) {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                
+                // Update UI
+                document.querySelector(`[onclick="startRecording('${fieldId}')"]`).style.display = 'inline-block';
+                document.querySelector(`[onclick="stopRecording('${fieldId}')"]`).style.display = 'none';
+                
+                const status = document.getElementById(`status-${fieldId}`);
+                status.textContent = currentLanguage === 'de' ? 'Aufnahme gespeichert' : 'Recording saved';
+                status.classList.remove('active');
+            }
+        }
+
+        // Form submission
+        async function handleSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = {
+                access_code: currentUser.code,
+                persona: currentUser.persona,
+                language: currentLanguage,
+                timestamp: new Date().toISOString(),
+                responses: {}
+            };
+            
+            // Collect form data
+            for (let [key, value] of formData.entries()) {
+                if (data.responses[key]) {
+                    if (Array.isArray(data.responses[key])) {
+                        data.responses[key].push(value);
+                    } else {
+                        data.responses[key] = [data.responses[key], value];
+                    }
+                } else {
+                    data.responses[key] = value;
+                }
+            }
+            
+            // Add audio recordings
+            for (let [fieldId, blob] of Object.entries(audioBlobs)) {
+                const base64 = await blobToBase64(blob);
+                data.responses[`audio_${fieldId}`] = base64;
+            }
+            
+            // Log data (in production, send to server)
+            console.log('Survey Data:', data);
+            
+            // Show success screen
+            document.getElementById('surveyForm').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('successScreen').classList.add('active');
+            
+            // In production, submit to server
+            /*
+            try {
+                const response = await fetch('YOUR_API_ENDPOINT', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    // Success
+                } else {
+                    alert('Error submitting survey');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+            }
+            */
+        }
+
+        // Convert blob to base64
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        // Enter key handler for access code
+        document.getElementById('accessCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifyCode();
+            }
+        });
+    </script>
+    <!-- n8n Connector Script -->
+    <script src="js/connector.js"></script>
+</body>
+</html>
